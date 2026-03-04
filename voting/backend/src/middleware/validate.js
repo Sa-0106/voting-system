@@ -1,0 +1,13 @@
+const { validationResult } = require('express-validator');
+
+/**
+ * Express middleware to auto-return 422 if express-validator found errors.
+ */
+const validate = (req, res, next) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty())
+        return res.status(422).json({ success: false, errors: errors.array() });
+    next();
+};
+
+module.exports = { validate };
